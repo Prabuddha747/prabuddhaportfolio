@@ -75,8 +75,7 @@
 .besttime-decor--br{bottom:-25px;right:25px}
 .besttime-decor .cog-loader{transform:scale(.65)}
 .besttime-decor .cog-hole{background:var(--paper)!important}
-@media(max-width:760px){.besttime-decor{display:none}}
-@media(max-width:760px){.besttime-decor .cog-loader{transform:scale(1)}}
+@media(max-width:760px){.besttime-decor--br{bottom:-18px;right:14px}.besttime-decor .cog-loader{transform:scale(.4)}}
 .situation-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:60px;border-top:2px dashed #111;border-left:2px dashed #111;position:relative}
 .situation-card{position:relative;padding:32px 28px 30px;border-right:2px dashed #111;border-bottom:2px dashed #111;transition:transform .3s var(--ease-k),background .3s var(--ease-k)}
 .situation-card:hover{transform:translateY(-2px);background:#fdfcf4}
