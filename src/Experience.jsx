@@ -5,7 +5,7 @@ export const experience = [
   { period: 'Jul 2026 — Present', role: 'Technical Advisor', org: 'GardaAI Academy', desc: 'Built major parts of the Android app, LMS, course admin panel, sales CRM and public website; migrated services to a VPS, cutting latency from 1.2s to 280ms (76.7%).', logo: 'GardaAI.webp', link: 'https://play.google.com/store/apps/details?id=com.gardaai.academy&pcampaignid=web_share' },
   { period: 'Jan — Jul 2026', role: 'AI & App Developer Intern', org: 'Neuro Amicus', desc: 'Built a Legal RAG pipeline over a 10,000+ document corpus with Llama 3.1, Qdrant and OCR validation, reaching 83% retrieval accuracy and a 78% drop in hallucinations.', logo: 'Neuroamicus.webp' },
   { period: 'May — Jul 2025', role: 'Software Developer Intern', org: 'Predictive Data Science', desc: 'Built a reusable SuperTokens auth library and RBAC microservice across 10+ endpoints; containerized with Docker and wrote 50+ tests for 93% coverage.', logo: 'PredictiveDataSciences.png', logoFit: 'contain' },
-  { period: '2022 — 2026', role: 'B.Tech · Electronics & Computer Engineering', org: 'VIT Chennai', desc: 'Explored the intersection of software engineering, intelligent systems, hardware and product development; led a 50-member department as R&D Lead, CSED.', logo: 'VitChennai.webp' },
+  { period: '2022 — 2026', role: 'B.Tech', org: 'VIT Chennai', desc: 'Explored the intersection of software engineering, intelligent systems, hardware and product development; led a 50-member department as R&D Lead, CSED.', logo: 'VitChennai.webp' },
 ];
 
 export default function Experience() {
