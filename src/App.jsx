@@ -142,7 +142,7 @@ function HeroPortrait() {
   </div>;
 }
 function App() {
-  const [role,setRole] = useState(0); const [menuOpen,setMenuOpen] = useState(false); const [scrolled,setScrolled] = useState(false); const [resumeOpen,setResumeOpen] = useState(false); const [loaded,setLoaded] = useState(false);
+  const [role,setRole] = useState(0); const [menuOpen,setMenuOpen] = useState(false); const [scrolled,setScrolled] = useState(false); const [resumeOpen,setResumeOpen] = useState(false); const [loaded,setLoaded] = useState(false); const [headerHidden,setHeaderHidden] = useState(false);
   const gridRef = useRef(null);
   const workSectionRef = useRef(null);
   const curtainLeftRef = useRef(null);
@@ -154,6 +154,18 @@ function App() {
   },[]);
   useEffect(()=>{const t=setInterval(()=>setRole(v=>(v+1)%3),2400);return()=>clearInterval(t)},[]);
   useEffect(()=>{function onScroll(){setScrolled(window.scrollY>500)}window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[]);
+  useEffect(()=>{
+    let stopTimer;
+    function onScroll(){
+      if(window.matchMedia('(max-width:760px)').matches&&!menuOpen){
+        setHeaderHidden(window.scrollY>80);
+        clearTimeout(stopTimer);
+        stopTimer=setTimeout(()=>setHeaderHidden(false),180);
+      }
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    return()=>{window.removeEventListener('scroll',onScroll);clearTimeout(stopTimer)};
+  },[menuOpen]);
   useEffect(()=>{
     const ctx = gsap.context(()=>{
       gsap.utils.toArray('[data-reveal]').forEach(el=>{
@@ -170,8 +182,8 @@ function App() {
   const nav=[['Experience','#experience'],['Work','#work'],['About','#about'],['Contact','#contact']];
   return <>
     <PageLoader hide={loaded}/>
-    <header className="site-header"><a className="wordmark" href="#top">Prabuddha<span>.</span></a><nav className={scrolled?'nav-hidden':''}>{nav.map(([n,h])=><a key={n} href={h}>{n}</a>)}</nav><button className="button header-cta" onClick={()=>setResumeOpen(true)}>View resume <ArrowUpRight size={14}/></button><button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
-    {menuOpen&&<div className="mobile-menu">{nav.map(([n,h])=><a key={n} href={h} onClick={()=>setMenuOpen(false)}>{n}<ArrowUpRight size={16}/></a>)}</div>}
+    <header className={`site-header${headerHidden?' header-hidden':''}`}><a className="wordmark" href="#top">Prabuddha<span>.</span></a><nav className={scrolled?'nav-hidden':''}>{nav.map(([n,h])=><a key={n} href={h}>{n}</a>)}</nav><button className="button header-cta" onClick={()=>setResumeOpen(true)}>View resume <ArrowUpRight size={14}/></button><button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
+    {menuOpen&&<div className="mobile-menu">{nav.map(([n,h])=><a key={n} href={h} onClick={()=>setMenuOpen(false)}>{n}<ArrowUpRight size={16}/></a>)}<a href="#" onClick={e=>{e.preventDefault();setMenuOpen(false);setResumeOpen(true)}}>View resume <ArrowUpRight size={16}/></a></div>}
     {resumeOpen&&<div className="resume-modal" onClick={()=>setResumeOpen(false)}><div className="resume-modal-box" onClick={e=>e.stopPropagation()}><button className="resume-modal-close" onClick={()=>setResumeOpen(false)} aria-label="Close resume preview"><X size={18}/></button><iframe src={LINKS.resumePreview} title="Resume preview"/><a className="button button-dark resume-modal-open" href={LINKS.resume} target="_blank" rel="noreferrer">Open in new tab <ArrowUpRight size={14}/></a></div></div>}
     <nav className={`side-nav ${scrolled?'is-visible':''}`} aria-hidden={!scrolled}>{nav.map(([n,h])=><a key={n} href={h}>{n}</a>)}</nav>
     <main id="top">
