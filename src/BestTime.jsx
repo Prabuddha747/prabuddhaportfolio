@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Brain, Rocket, Workflow, CircuitBoard, MonitorSmartphone, FlaskConical } from 'lucide-react';
 import { situations } from './situations-data';
 import Globe from './Globe';
+import { CogCluster } from './App';
 
 const icons = { Brain, Rocket, Workflow, CircuitBoard, MonitorSmartphone, FlaskConical };
 const kEase = [0.455, 0.03, 0.515, 0.955];
@@ -26,6 +27,7 @@ export default function BestTime() {
         <p>The kinds of problems I get called in for — and the tools I reach for once I'm there.</p>
       </div>
       <div className="situation-grid">
+        <div className="besttime-decor besttime-decor--br" aria-hidden="true"><CogCluster/></div>
         {situations.map((s, i) => {
           const Icon = icons[s.icon];
           return (

@@ -122,6 +122,19 @@ function HeroSquiggle() {
     <path d="M0 14L16.9 10L33.8 22L50.8 8L67.7 16L84.6 20L101.5 6L118.5 4L135.4 20L152.3 12L169.2 22L186.2 10L203.1 10L220 20" stroke="var(--yellow-bright)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>;
 }
+export function CogCluster() {
+  return <div className="cog-loader">
+    <div className="cog cog-top"><div/><div/><div/><div className="cog-hole"/></div>
+    <div className="cog cog-left"><div/><div/><div/><div className="cog-hole"/></div>
+    <div className="cog cog-bottom"><div/><div/><div/><div className="cog-hole"/></div>
+  </div>;
+}
+function PageLoader({ hide }) {
+  return <div className={`page-loader${hide ? ' hide' : ''}`}>
+    <CogCluster/>
+    <span className="rpm-label">Loading</span>
+  </div>;
+}
 function HeroPortrait() {
   return <div className="portrait-stage portrait-cutout">
     <img className="cutout-img" src="/images/prabuddha-noBG.webp" alt="Prabuddha Verma" draggable="false"/>
@@ -129,11 +142,16 @@ function HeroPortrait() {
   </div>;
 }
 function App() {
-  const [role,setRole] = useState(0); const [menuOpen,setMenuOpen] = useState(false); const [scrolled,setScrolled] = useState(false); const [resumeOpen,setResumeOpen] = useState(false);
+  const [role,setRole] = useState(0); const [menuOpen,setMenuOpen] = useState(false); const [scrolled,setScrolled] = useState(false); const [resumeOpen,setResumeOpen] = useState(false); const [loaded,setLoaded] = useState(false);
   const gridRef = useRef(null);
   const workSectionRef = useRef(null);
   const curtainLeftRef = useRef(null);
   const curtainRightRef = useRef(null);
+  useEffect(()=>{
+    const minTime = new Promise(r=>setTimeout(r,900));
+    const pageLoad = document.readyState==='complete' ? Promise.resolve() : new Promise(r=>window.addEventListener('load',r,{once:true}));
+    Promise.all([minTime,pageLoad]).then(()=>setLoaded(true));
+  },[]);
   useEffect(()=>{const t=setInterval(()=>setRole(v=>(v+1)%3),2400);return()=>clearInterval(t)},[]);
   useEffect(()=>{function onScroll(){setScrolled(window.scrollY>500)}window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[]);
   useEffect(()=>{
@@ -151,6 +169,7 @@ function App() {
   const roles=['AI Engineer.','Product Builder.','Systems Engineer.'];
   const nav=[['Experience','#experience'],['Work','#work'],['About','#about'],['Contact','#contact']];
   return <>
+    <PageLoader hide={loaded}/>
     <header className="site-header"><a className="wordmark" href="#top">Prabuddha<span>.</span></a><nav className={scrolled?'nav-hidden':''}>{nav.map(([n,h])=><a key={n} href={h}>{n}</a>)}</nav><button className="button header-cta" onClick={()=>setResumeOpen(true)}>View resume <ArrowUpRight size={14}/></button><button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     {menuOpen&&<div className="mobile-menu">{nav.map(([n,h])=><a key={n} href={h} onClick={()=>setMenuOpen(false)}>{n}<ArrowUpRight size={16}/></a>)}</div>}
     {resumeOpen&&<div className="resume-modal" onClick={()=>setResumeOpen(false)}><div className="resume-modal-box" onClick={e=>e.stopPropagation()}><button className="resume-modal-close" onClick={()=>setResumeOpen(false)} aria-label="Close resume preview"><X size={18}/></button><iframe src={LINKS.resumePreview} title="Resume preview"/><a className="button button-dark resume-modal-open" href={LINKS.resume} target="_blank" rel="noreferrer">Open in new tab <ArrowUpRight size={14}/></a></div></div>}
