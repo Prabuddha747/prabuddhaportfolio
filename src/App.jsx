@@ -40,10 +40,10 @@ const curtainBandsLeft=curtainBands(false);
 const curtainBandsRight=curtainBands(true);
 
 const projects = [
-  { n:'01', title:'Gardaai', type:'Product / Venture Development', year:'Jul 2026 — Present', desc:'Built major parts of the Android app, LMS, course admin panel, sales CRM and public website for GardaAI Academy; migrated services to a VPS, cutting latency from 1.2s to 280ms.', tags:['Android','LMS','Admin Panel','CRM'], tone:'garda', metric:'76.7%', metricLabel:'latency cut after VPS migration', cover:'GardaAI.png', mark:'firebase-icon.svg', markName:'Firebase', link:'https://play.google.com/store/apps/details?id=com.gardaai.academy&pcampaignid=web_share' },
-  { n:'02', title:'Chalo Walk Par', type:'Mobile · Health Technology', year:'2025 — 2026', desc:'A walking and wellness experience built around daily missions, personalized challenges, progress insights and community motivation.', tags:['React Native','Expo','Health Connect','Firebase'], tone:'walk', metric:'100+', metricLabel:'users, live on the Play Store', cover:'ChaloWalkPar.png', mark:'expo-icon.svg', markName:'Expo', link:'https://play.google.com/store/apps/details?id=com.chalowalkpar.app' },
-  { n:'03', title:'Neuroamicus — Legal RAG Platform', type:'Generative AI · Document Intelligence', year:'2026', desc:'A Legal RAG pipeline over a 10,000+ document legal corpus with OCR validation, paired with a React Native app surfacing 300+ legal articles daily.', tags:['Llama 3.1','Qdrant','RAG','OCR'], tone:'legal', metric:'78%', metricLabel:'reduction in hallucinations', cover:'Neuroamicus.png', mark:'qdrant-icon.svg', markName:'Qdrant' },
-  { n:'07', title:'Retail Sales & Invoice AI', type:'AI · OCR · Analytics', year:'2024', desc:'An AI invoice-processing platform extracting structured data from 50+ PDF/image invoices, with ChromaDB + Gemini for contextual sales analysis.', tags:['Python','Gemini','ChromaDB','RAG'], tone:'retail', metric:'<1 min', metricLabel:'processing time, down from 3–4 min', cover:'RetailSalesAnalysis.png', mark:'google-gemini-icon.svg', markName:'Gemini' },
+  { n:'01', title:'Gardaai', type:'Product / Venture Development', year:'Jul 2026 — Present', desc:'Built major parts of the Android app, LMS, course admin panel, sales CRM and public website for GardaAI Academy; migrated services to a VPS, cutting latency from 1.2s to 280ms.', tags:['Android','LMS','Admin Panel','CRM'], tone:'garda', metric:'76.7%', metricLabel:'latency cut after VPS migration', cover:'GardaAI.webp', mark:'firebase-icon.svg', markName:'Firebase', link:'https://play.google.com/store/apps/details?id=com.gardaai.academy&pcampaignid=web_share' },
+  { n:'02', title:'Chalo Walk Par', type:'Mobile · Health Technology', year:'2025 — 2026', desc:'A walking and wellness experience built around daily missions, personalized challenges, progress insights and community motivation.', tags:['React Native','Expo','Health Connect','Firebase'], tone:'walk', metric:'100+', metricLabel:'users, live on the Play Store', cover:'ChaloWalkPar.webp', mark:'expo-icon.svg', markName:'Expo', link:'https://play.google.com/store/apps/details?id=com.chalowalkpar.app' },
+  { n:'03', title:'Neuroamicus — Legal RAG Platform', type:'Generative AI · Document Intelligence', year:'2026', desc:'A Legal RAG pipeline over a 10,000+ document legal corpus with OCR validation, paired with a React Native app surfacing 300+ legal articles daily.', tags:['Llama 3.1','Qdrant','RAG','OCR'], tone:'legal', metric:'78%', metricLabel:'reduction in hallucinations', cover:'Neuroamicus.webp', mark:'qdrant-icon.svg', markName:'Qdrant' },
+  { n:'07', title:'Retail Sales & Invoice AI', type:'AI · OCR · Analytics', year:'2024', desc:'An AI invoice-processing platform extracting structured data from 50+ PDF/image invoices, with ChromaDB + Gemini for contextual sales analysis.', tags:['Python','Gemini','ChromaDB','RAG'], tone:'retail', metric:'<1 min', metricLabel:'processing time, down from 3–4 min', cover:'RetailSalesAnalysis.webp', mark:'google-gemini-icon.svg', markName:'Gemini' },
 ];
 function Hotspot({label,className=''}) { return <div className={`pv-hotspot ${className}`} tabIndex={0}><span className="pv-hotspot-dot"/><span className="pv-hotspot-tip">{label}</span></div>; }
 function SectionHeading({eyebrow,title,sub}) { return <div className="section-heading"><div className="eyebrow"><span className="eyebrow-dot"/>{eyebrow}</div><h2>{title}</h2>{sub && <p>{sub}</p>}</div>; }
@@ -119,12 +119,12 @@ function FlowArrows({containerRef}) {
 function ProjectCard({p, offset}) { return <a href={p.link||'#contact'} {...(p.link?{target:'_blank',rel:'noreferrer'}:{})} className={`project-card ${offset?'offset-card':''}`} key={p.n}><ProjectVisual tone={p.tone} cover={p.cover} metric={p.metric} metricLabel={p.metricLabel} n={p.n}/><div className="project-meta"><span>{p.n} / {p.type}</span><span>{p.status==='Published'?`Published ${p.date}`:p.year}</span></div><div className="project-title-row"><h3>{p.title}</h3><span className="round-arrow"><ArrowUpRight size={18}/></span></div><p>{p.desc}</p><div className="project-tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div><div className="project-metric"><strong>{p.metric}</strong><span>{p.metricLabel}</span></div></a>; }
 function HeroSquiggle() {
   return <svg className="hero-squiggle" viewBox="0 0 220 24" fill="none">
-    <path d="M3 14C25 2 55 2 75 12C95 22 125 24 150 10C170 0 190 0 211 8" stroke="var(--yellow-bright)" strokeWidth="5" strokeLinecap="round"/>
+    <path d="M0 14L16.9 10L33.8 22L50.8 8L67.7 16L84.6 20L101.5 6L118.5 4L135.4 20L152.3 12L169.2 22L186.2 10L203.1 10L220 20" stroke="var(--yellow-bright)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>;
 }
 function HeroPortrait() {
   return <div className="portrait-stage portrait-cutout">
-    <img className="cutout-img" src="/images/prabuddha-noBG.png" alt="Prabuddha Verma" draggable="false"/>
+    <img className="cutout-img" src="/images/prabuddha-noBG.webp" alt="Prabuddha Verma" draggable="false"/>
     <div className="hero-nameplate"><strong>Prabuddha Verma</strong><span>AI Engineer &amp; Builder</span></div>
   </div>;
 }
@@ -188,7 +188,7 @@ function App() {
       <About/>
       <Contact/>
     </main>
-    <footer className="site-footer"><div className="footer-top"><a className="wordmark" href="#top">Prabuddha<span>.</span></a><span className="footer-note">Curiosity into capability.<br/>Ideas into impact.</span><div className="social-links"><a href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17}/></a><a href={`mailto:${LINKS.email}`} aria-label="Email"><Mail size={17}/></a></div></div><div className="footer-bottom"><span>© 2026 PRABUDDHA VERMA</span><span>DESIGNED WITH INTENTION · BUILT WITH CURIOSITY</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+    <footer className="site-footer"><div className="footer-top"><a className="wordmark" href="#top">Prabuddha<span>.</span></a><span className="footer-note">Curiosity into capability.<br/>Ideas into impact.</span><div className="social-links"><a href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17}/></a><a href={LINKS.emailCompose} target="_blank" rel="noreferrer" aria-label="Email"><Mail size={17}/></a></div></div><div className="footer-bottom"><span>© 2026 PRABUDDHA VERMA</span><span>DESIGNED WITH INTENTION · BUILT WITH CURIOSITY</span><a href="#top">BACK TO TOP ↑</a></div></footer>
   </>;
 }
 export default App;

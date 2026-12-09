@@ -28,13 +28,13 @@ export default function Contact() {
           <div className="eyebrow"><span className="eyebrow-dot" />Have something in mind?</div>
           <h2 className="hand-heading">Let's build something.</h2>
           <p>Have a product idea, an interesting problem or a potential collaboration? I'd love to hear what you're working on.</p>
-          <a className="button button-light contact-button" href={`mailto:${LINKS.email}`}>Start a conversation <ArrowUpRight size={16} /></a>
+          <a className="button button-light contact-button" href={LINKS.emailCompose} target="_blank" rel="noreferrer">Start a conversation <ArrowUpRight size={16} /></a>
           <DoodleArrow className="contact-arrow" />
         </motion.div>
         <div className="contact-sticky-stack">
           <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="sticky-note contact-sticky s1"><Linkedin size={16} /> LinkedIn</a>
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="sticky-note contact-sticky s2"><Github size={16} /> GitHub</a>
-          <a href={`mailto:${LINKS.email}`} className="sticky-note contact-sticky s3"><Mail size={16} /> Email me</a>
+          <a href={LINKS.emailCompose} target="_blank" rel="noreferrer" className="sticky-note contact-sticky s3"><Mail size={16} /> Email me</a>
         </div>
       </div>
     </section>
