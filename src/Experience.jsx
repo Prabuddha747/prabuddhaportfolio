@@ -10,9 +10,11 @@ export const experience = [
 
 export default function Experience() {
   const rowRefs = useRef([]);
+  const timelineRef = useRef(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia('(max-width:760px)').matches) return;
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) setActive(Number(e.target.dataset.i));
@@ -20,6 +22,23 @@ export default function Experience() {
     }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
     rowRefs.current.forEach(el => el && io.observe(el));
     return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = timelineRef.current;
+    if (!el || !window.matchMedia('(max-width:760px)').matches) return;
+    function onScroll() {
+      const center = el.scrollLeft + el.clientWidth / 2;
+      let closest = 0, closestDist = Infinity;
+      rowRefs.current.forEach((row, i) => {
+        if (!row) return;
+        const dist = Math.abs(row.offsetLeft + row.offsetWidth / 2 - center);
+        if (dist < closestDist) { closestDist = dist; closest = i; }
+      });
+      setActive(closest);
+    }
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
   }, []);
 
   const activeLogo = experience[active].logo;
@@ -41,7 +60,7 @@ export default function Experience() {
                 : <img key="portrait" src="/images/prabuddha-portrait.jpg" alt="Prabuddha Verma" />}
             </div>
           </div>
-          <div className="exp-timeline-col">
+          <div className="exp-timeline-col" ref={timelineRef}>
             {experience.map((e, i) => (
               <div
                 className={`exp-row ${i === active ? 'is-active' : ''}`}
