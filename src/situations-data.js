@@ -1,0 +1,8 @@
+export const situations = [
+  { n: '01', title: 'Building an AI-powered product', desc: 'When a business wants to move beyond AI experimentation and build a functional product.', items: ['LLM integrations', 'Retrieval-Augmented Generation', 'Document intelligence', 'Vector databases', 'AI-powered application development'], icon: 'Brain' },
+  { n: '02', title: 'Turning an idea into an MVP', desc: 'When a founder has an idea but needs technical execution.', items: ['Product architecture', 'Technology selection', 'Backend development', 'Frontend and mobile development', 'MVP planning and implementation'], icon: 'Rocket' },
+  { n: '03', title: 'Automating complex workflows', desc: 'When manual processes are consuming time and resources.', items: ['Workflow automation', 'API integrations', 'AI agents', 'Data processing', 'Intelligent document extraction'], icon: 'Workflow' },
+  { n: '04', title: 'Connecting hardware with software', desc: 'When a physical system needs intelligent monitoring and automation.', items: ['IoT architecture', 'ESP32-based systems', 'Sensor integration', 'MQTT/Modbus communication', 'Cloud-connected monitoring'], icon: 'CircuitBoard' },
+  { n: '05', title: 'Building a digital product experience', desc: 'When an organisation needs a functional, polished digital presence.', items: ['React applications', 'React Native applications', 'Backend systems', 'API integrations', 'UI/UX implementation'], icon: 'MonitorSmartphone' },
+  { n: '06', title: 'Research and experimentation', desc: 'When an idea requires technical exploration and validation.', items: ['Machine learning experimentation', 'Model development', 'Applied AI research', 'Prototyping', 'Technical feasibility analysis'], icon: 'FlaskConical' },
+];

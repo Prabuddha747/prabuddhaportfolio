@@ -1,0 +1,7 @@
+// Facts only: title, status and date as confirmed by Prabuddha. Desc reuses the
+// already-approved one-liner from journey-data.js — do not add unverified technical claims.
+// Shaped like a project-grid entry (tone/cover/tags/metric) so patents render with the same card as real projects.
+export const patents = [
+  { id: 'agripulse', n: '04', title: 'A System and a Method for Monitoring and Controlling Indoor Plant Cultivation', type: 'Patent · AI · IoT · Controlled Environment Agriculture', year: '2025 — 2026', status: 'Published', date: '22 May 2026', project: 'Agri-Pulse', link: 'https://lnkd.in/p/d4UUh7Rr', desc: 'Covers the monitoring and control system developed as part of Agri-Pulse — a 7-parameter ESP32 cultivation system with 5-second telemetry, run across a 3+ month, 4-plant trial, with TabNet analytics guiding irrigation.', tags: ['Patent', 'ESP32', 'TabNet', 'Flutter', 'Firebase'], tone: 'agri', cover: 'agripulse.png', mark: 'flutter-icon.svg', markName: 'Flutter', metric: '28%', metricLabel: 'lower water usage vs. manual watering' },
+  { id: 'driver', n: '05', title: 'Smart Steering-Based Driver Health Monitoring and Predictive System', type: 'Patent · IoMT', year: '2026', status: 'Published', date: '17 Apr 2026', project: null, link: 'https://lnkd.in/p/dN4PmQn8', desc: 'Covers a steering-based system for monitoring driver health and predicting risk in real time.', tags: ['Patent', 'IoMT', 'Driver Health'], tone: 'steering', cover: 'smart-steering-patent.png', metric: 'Published', metricLabel: '17 Apr 2026' },
+];
